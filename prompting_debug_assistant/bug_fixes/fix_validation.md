@@ -1,111 +1,98 @@
+# Fix Validation
+
+## How the tests were run
+All the fixes were validated by running `./test_fixes.sh` from the `bug_fixes/` folder. The script prints one `PASS` or `FAIL` line per test, with the input, the expected output and the actual output, and it exits with an error code if any test fails.
+
+- **Command**: `./test_fixes.sh`
+- **Environment**: Python 3.11.2, v18.20.4, gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+- **Result**: `Total: 28 passed, 0 failed` (exit code 0)
+
+## Summary
+
+| Bug | File | Tests | Validation verdict |
+|---|---|---|---|
+| 1 | bug1_fixed.py | 6 / 6 passed | ✔ Fix validated |
+| 2 | bug2_fixed.py | 5 / 5 passed | ✔ Fix validated |
+| 3 | bug3_fixed.js | 5 / 5 passed | ✔ Fix validated |
+| 4 | bug4_fixed.js | 1 / 1 passed | ✔ Fix validated |
+| 5 | bug5_fixed.c | 6 / 6 passed | ✔ Fix validated |
+| 6 | bug6_fixed.py | 5 / 5 passed | ✔ Fix validated |
+
 ## Bug 1 – bug1_fixed.py
-- **Input**: [1,2,3,4,5], n=3
-- **Expected Output**: [3,4,5]
-- **Actual Output**: [3,4,5] ✅
 
-- **Input**: [1,2,3,4,5], n=5
-- **Expected Output**: [1,2,3,4,5]
-- **Actual Output**: [1,2,3,4,5] ✅
+| Test | Input | Expected Output | Actual Output | Result |
+|---|---|---|---|---|
+| bug1.1 | [1,2,3,4,5], n=3 | [3, 4, 5] | [3, 4, 5] | ✅ |
+| bug1.2 | [1,2,3,4,5], n=5 | [1, 2, 3, 4, 5] | [1, 2, 3, 4, 5] | ✅ |
+| bug1.3 | [1,2,3,4,5], n=1 | [5] | [5] | ✅ |
+| bug1.4 | [1,2,3,4,5], n=0 | [] | [] | ✅ |
+| bug1.5 | [1,2,3,4,5], n=7 (n greater than the list) | [1, 2, 3, 4, 5] | [1, 2, 3, 4, 5] | ✅ |
+| bug1.6 | [], n=2 | [] | [] | ✅ |
 
-- **Input**: [1,2,3,4,5], n=1
-- **Expected Output**: [5]
-- **Actual Output**: [5] ✅
-
-- **Input**: [1,2,3,4,5], n=0
-- **Expected Output**: []
-- **Actual Output**: [] ✅
-
-- **Input**: [1,2,3,4,5], n=7 (n greater than the list)
-- **Expected Output**: [1,2,3,4,5]
-- **Actual Output**: [1,2,3,4,5] ✅
-
-- **Input**: [], n=2
-- **Expected Output**: []
-- **Actual Output**: [] ✅
-
-**Fix applied**: `items[-n:]` instead of `items[len(items) - n + 1:]`. This was the alternative from the debug log, chosen because the first suggestion fails when n is greater than the length of the list.
-**Manual tweaks**: None.
+**Validation verdict**: ✔ The fix works. The code runs and passes all 6 test cases.
 
 ## Bug 2 – bug2_fixed.py
-- **Input**: [90, 85, 77]
-- **Expected Output**: 84.0
-- **Actual Output**: 84.0 ✅
 
-- **Input**: [70, 65]
-- **Expected Output**: 67.5
-- **Actual Output**: 67.5 ✅
+| Test | Input | Expected Output | Actual Output | Result |
+|---|---|---|---|---|
+| bug2.1 | average([90,85,77]) | 84.0 | 84.0 | ✅ |
+| bug2.2 | average([70,65]) | 67.5 | 67.5 | ✅ |
+| bug2.3 | average([]) | None | None | ✅ |
+| bug2.4 | average([100]) | 100.0 | 100.0 | ✅ |
+| bug2.5 | report(Alice, Bob, Carla with an empty list) | Alice: 84.0 / Bob: 67.5 / Carla: N/A | Alice: 84.0 / Bob: 67.5 / Carla: N/A | ✅ |
 
-- **Input**: []
-- **Expected Output**: None
-- **Actual Output**: None ✅
-
-- **Input**: [100]
-- **Expected Output**: 100.0
-- **Actual Output**: 100.0 ✅
-
-- **Input**: the original grades dictionary (Alice, Bob, Carla with an empty list)
-- **Expected Output**: `Alice: 84.0`, `Bob: 67.5`, `Carla: N/A`, and no crash
-- **Actual Output**: `Alice: 84.0`, `Bob: 67.5`, `Carla: N/A` ✅
-
-**Fix applied**: `average` returns `None` for an empty list and `report` prints `N/A`.
-**Manual tweaks**: None.
+**Validation verdict**: ✔ The fix works. The program no longer crashes with `ZeroDivisionError` and passes all 5 test cases.
 
 ## Bug 3 – bug3_fixed.js
-- **Input**: prices '49.99', '19.50', '5.25'
-- **Expected Output**: total 74.74, average 24.91
-- **Actual Output**: `Total: 74.74`, `Average: 24.91` ✅
 
-- **Input**: empty cart
-- **Expected Output**: total 0, average 0 (no NaN)
-- **Actual Output**: total 0, average 0 ✅
+| Test | Input | Expected Output | Actual Output | Result |
+|---|---|---|---|---|
+| bug3.1 | totalCost(cart).toFixed(2), prices '49.99', '19.50', '5.25' | 74.74 | 74.74 | ✅ |
+| bug3.2 | averagePrice(cart).toFixed(2) | 24.91 | 24.91 | ✅ |
+| bug3.3 | totalCost([]) | 0 | 0 | ✅ |
+| bug3.4 | averagePrice([]) (no NaN) | 0 | 0 | ✅ |
+| bug3.5 | averagePrice([{price: "10"}]).toFixed(2) | 10.00 | 10.00 | ✅ |
 
-- **Input**: one item priced '10'
-- **Expected Output**: total 10.00, average 10.00
-- **Actual Output**: 10.00, 10.00 ✅
-
-**Fix applied**: `Number(item.price)` before adding, and `toFixed(2)` when printing, because the sum is `74.74000000000001` due to floating point rounding.
-**Manual tweaks**: (1) Added a guard in `averagePrice` for an empty cart, because it returned `NaN` (0 divided by 0). This was not in the AI suggestion. (2) Added `module.exports` at the end so the functions can be tested from another file.
+**Validation verdict**: ✔ The fix works. The prices are added as numbers (no more string concatenation) and all 5 test cases pass.
 
 ## Bug 4 – bug4_fixed.js
-- **Input**: names `['Ana', 'Luis', undefined]`
-- **Expected Output**: `Hello, Ana`, `Hello, Luis`, `Hello, stranger`, `Done`
-- **Actual Output**: `Hello, Ana`, `Hello, Luis`, `Hello, stranger`, `Done` ✅
 
-**Fix applied**: closed the missing parenthesis: `console.log(greet(name));`.
-**Manual tweaks**: None.
+| Test | Input | Expected Output | Actual Output | Result |
+|---|---|---|---|---|
+| bug4.1 | node bug4_fixed.js | Hello, Ana / Hello, Luis / Hello, stranger / Done | Hello, Ana / Hello, Luis / Hello, stranger / Done | ✅ |
+
+**Validation verdict**: ✔ The fix works. The syntax error is gone and the script prints the expected lines.
 
 ## Bug 5 – bug5_fixed.c
-- **Input**: {1,2,3,4,5,6}, size 6
-- **Expected Output**: 21
-- **Actual Output**: 21 ✅
 
-- **Input**: {7}, size 1
-- **Expected Output**: 7
-- **Actual Output**: 7 ✅
+| Test | Input | Expected Output | Actual Output | Result |
+|---|---|---|---|---|
+| bug5.1 | gcc -Wall -Wextra bug5_fixed.c | no warnings | no warnings | ✅ |
+| bug5.2 | ./bug5_fixed | Sum: 21 | Sum: 21 | ✅ |
+| bug5.3 | sum_array({1,2,3,4,5,6}, 6) | 21 | 21 | ✅ |
+| bug5.4 | sum_array({7}, 1) | 7 | 7 | ✅ |
+| bug5.5 | sum_array({7}, 0) | 0 | 0 | ✅ |
+| bug5.6 | sum_array({-1,-2,3}, 3) | 0 | 0 | ✅ |
 
-- **Input**: {7}, size 0
-- **Expected Output**: 0
-- **Actual Output**: 0 ✅
-
-- **Input**: {-1,-2,3}, size 3
-- **Expected Output**: 0
-- **Actual Output**: 0 ✅
-
-**Fix applied**: `sum_array` receives the size as a second parameter, and `main` computes it with `sizeof(numbers) / sizeof(numbers[0])`, where `numbers` is still a real array. It compiles without warnings with `-Wall -Wextra`.
-**Manual tweaks**: None.
+**Validation verdict**: ✔ The fix works. The program prints `Sum: 21` and compiles without warnings.
 
 ## Bug 6 – bug6_fixed.py
-- **Input**: 100,000 draws from ["Ana", "Luis", "Marta", "Pedro"]
-- **Expected Output**: 0 errors, every result is in the list, all 4 names appear
-- **Actual Output**: 0 errors, 0 results outside the list, all 4 names appear ✅
 
-- **Input**: ["Solo"]
-- **Expected Output**: Solo
-- **Actual Output**: Solo ✅
+| Test | Input | Expected Output | Actual Output | Result |
+|---|---|---|---|---|
+| bug6.1 | 100,000 draws: number of IndexError | 0 | 0 | ✅ |
+| bug6.2 | 100,000 draws: results outside the list | 0 | 0 | ✅ |
+| bug6.3 | 100,000 draws: distinct names | 4 | 4 | ✅ |
+| bug6.4 | pick_winner(['Solo']) | Solo | Solo | ✅ |
+| bug6.5 | pick_winner([]) (known limitation) | IndexError | IndexError | ✅ |
 
-- **Input**: [] (empty list)
-- **Expected Output**: IndexError (not handled on purpose, there is nobody to pick)
-- **Actual Output**: IndexError ✅
+**Validation verdict**: ✔ The fix works. The random `IndexError` no longer happens. An empty list still raises `IndexError` on purpose, because there is nobody to pick.
 
-**Fix applied**: `random.choice(participants)`, which needs no index. The original failed about 20% of the draws.
-**Manual tweaks**: None. The empty list is a known limitation that I did not handle.
+## Implementation notes
+
+- **Bug 1**: `items[-n:]` instead of `items[len(items) - n + 1:]`. It was the alternative from the debug log, chosen because the first suggestion fails when n is greater than the length of the list. Manual tweaks: none.
+- **Bug 2**: `average` returns `None` for an empty list and `report` prints `N/A`. Manual tweaks: none.
+- **Bug 3**: `Number(item.price)` before adding, and `toFixed(2)` when printing, because the sum is `74.74000000000001` due to floating point rounding. Manual tweaks beyond the AI suggestion: a guard in `averagePrice` for an empty cart (it returned `NaN`), and `module.exports` so the functions can be tested.
+- **Bug 4**: closed the missing parenthesis. Manual tweaks: none.
+- **Bug 5**: `sum_array` receives the size as a second parameter, and `main` computes it where `numbers` is still a real array. Manual tweaks: none.
+- **Bug 6**: `random.choice(participants)`, which needs no index. The original failed about 20% of the draws. Manual tweaks: none.
