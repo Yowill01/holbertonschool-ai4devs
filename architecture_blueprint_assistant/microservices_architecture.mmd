@@ -1,0 +1,25 @@
+graph TD
+  FE[Web Dashboard] --> GW
+  CLI[API Clients and Webhook Consumers] --> GW
+  GW[API Gateway] --> ID[Identity Service]
+  GW --> CAT[Catalog Service]
+  GW --> INV[Inventory Service]
+  GW --> REP[Reporting Service]
+
+  ID --> IDDB[(Identity DB)]
+  CAT --> CATDB[(Catalog DB)]
+  INV --> INVDB[(Inventory DB)]
+  SYNC[Integration Sync Service] --> SYNCDB[(Sync DB)]
+  ALR[Alerts Service] --> ALRDB[(Alerts DB)]
+  REP --> REPDB[(Reporting DB)]
+  AUD[Audit Service] --> AUDDB[(Audit DB)]
+
+  SYNC -->|reserve and release stock| INV
+  CAT -->|publish events| BUS[Event Bus]
+  INV -->|publish events| BUS
+  BUS -->|stock events| ALR
+  BUS -->|stock events| REP
+  BUS -->|stock events| AUD
+  BUS -->|stock updates| SYNC
+  SYNC <--> ECOM[E-commerce Platforms]
+  ALR --> MAIL[Email Provider]
