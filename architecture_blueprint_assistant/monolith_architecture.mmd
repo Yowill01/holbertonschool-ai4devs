@@ -1,0 +1,27 @@
+graph TD
+  subgraph MONO["Backend Monolith (single deployable application)"]
+    API[REST API Layer] --> AUTH[Authentication and API Keys Module]
+    API --> CAT[Catalog Module]
+    API --> STK[Stock Movements Module]
+    API --> RES[Reservations Module]
+    API --> REP[Reporting Module]
+    RES --> STK
+    STK --> AUD[Audit Module]
+    SYNC[Integrations Sync Module] --> RES
+    SYNC --> STK
+    ALR[Alerts and Notifications Module]
+    JOB[Background Jobs Runner] --> SYNC
+    JOB --> ALR
+    AUTH --> DAL[Data Access Layer]
+    CAT --> DAL
+    STK --> DAL
+    RES --> DAL
+    REP --> DAL
+    AUD --> DAL
+  end
+
+  FE[Web Dashboard] --> API
+  CLI[API Clients and Webhook Consumers] --> API
+  DAL --> DB[(Relational Database)]
+  SYNC <--> ECOM[E-commerce Platforms]
+  ALR --> MAIL[Email Provider]
