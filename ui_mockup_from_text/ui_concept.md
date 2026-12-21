@@ -1,4 +1,5 @@
 # UI Concept - ExpenseTracker
+
 ## Purpose
 Help people log their daily expenses in a few seconds and see where their money goes each month. The interface is a responsive web app that must be easy to use on a laptop and on a phone.
 
